@@ -22,7 +22,7 @@ jobs:
       BUILD_DIR: "cmscaltech-docker/librenms"
     steps:
     - name: Checkout tools repo
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         repository: cmscaltech/docker
         path: cmscaltech-docker
@@ -30,7 +30,7 @@ jobs:
     - name: Login to First Docker Registry
       id: dockerOne
       if: always()
-      uses: docker/login-action@v3
+      uses: docker/login-action@v4
       with:
         registry: ${{secrets.DOCKER_REGS}}
         username: ${{secrets.DOCKER_USER}}
@@ -39,7 +39,7 @@ jobs:
     - name: Login to Second Docker Registry
       id: dockerTwo
       if: always()
-      uses: docker/login-action@v3
+      uses: docker/login-action@v4
       with:
         registry: ${{secrets.DOCKER_SDN_REGS}}
         username: ${{secrets.DOCKER_SDN_USER}}
@@ -48,7 +48,7 @@ jobs:
     - name: Login to Thrid Docker Registry
       id: dockerThree
       if: always()
-      uses: docker/login-action@v3
+      uses: docker/login-action@v4
       with:
         registry: ${{secrets.DOCKER_TIER2_REGS}}
         username: ${{secrets.DOCKER_TIER2_USER}}
