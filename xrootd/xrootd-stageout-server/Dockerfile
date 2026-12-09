@@ -18,6 +18,10 @@ RUN yum -y install xrootd xrootd-server xrootd-libs xrootd-server-libs xrootd-cl
                    xrootd-client-libs xrootd-scitokens python3-scitokens gfal2-plugin-xrootd \
                    xrootd-multiuser xrootd-voms voms-clients xrootd-fuse
 
+# Network diagnostics (ip, ss); also lets the tune-net init container use this
+# image instead of busybox from Docker Hub.
+RUN yum -y install iproute
+
 RUN mkdir -p /var/log/xrootd/clustered/
 RUN chown -R xrootd:xrootd /var/log/xrootd/
 
